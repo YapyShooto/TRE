@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Profission Cartera | Portfólios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background: #2c2c2c;
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .filters input,
+    .filters select {
+      padding: 12px;
+      font-size: 16px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #007bff;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: #555;
+    }
+
+    .card a {
+      margin-top: 15px;
+      text-decoration: none;
+      background: #007bff;
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .card a:hover {
+      background: #0056b3;
+    }
+
+    footer {
+      background: #2c2c2c;
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Profission Cartera</h1>
+  <p>Explore, divulgue e contrate talentos</p>
+</header>
+
+<div class="container">
+
+  <!-- FILTROS -->
+  <div class="filters">
+    <input type="text" id="searchInput" placeholder="Pesquisar por nome ou tema...">
+    <select id="areaFilter">
+      <option value="">Todas as áreas</option>
+      <option value="Desenvolvedor">Desenvolvedor</option>
+      <option value="Designer">Designer</option>
+      <option value="3D">Modelagem 3D</option>
+      <option value="Empresa">Empresa</option>
+    </select>
+  </div>
+
+  <!-- PORTFÓLIOS -->
+  <div class="portfolio-grid" id="portfolioList">
+
+    <!-- CARD -->
+    <div class="card" data-area="Desenvolvedor">
+      <div>
+        <span class="tag">Desenvolvedor</span>
+        <h3>João Silva</h3>
+        <p>Projetos web, sistemas e interfaces modernas.</p>
+      </div>
+      <a href="https://exemplo.com" target="_blank">Ver Portfólio</a>
+    </div>
+
+    <div class="card" data-area="Designer">
+      <div>
+        <span class="tag">Designer</span>
+        <h3>Ana Souza</h3>
+        <p>Identidade visual, logos e branding.</p>
+      </div>
+      <a href="https://exemplo.com" target="_blank">Ver Portfólio</a>
+    </div>
+
+  </div>
+
+  <!-- COMENTÁRIOS -->
+  <h2 style="margin-top:60px;">Comentários da comunidade</h2>
+  <div id="disqus_thread"></div>
+
+</div>
+
+<footer>
+  © 2026 Profission Cartera • Conectando talentos
+</footer>
+
+<!-- SCRIPT PESQUISA -->
+<script>
+  const searchInput = document.getElementById("searchInput");
+  const areaFilter = document.getElementById("areaFilter");
+  const cards = document.querySelectorAll(".card");
+
+  function filterPortfolios() {
+    const search = searchInput.value.toLowerCase();
+    const area = areaFilter.value;
+
+    cards.forEach(card => {
+      const text = card.innerText.toLowerCase();
+      const cardArea = card.dataset.area;
+
+      const matchSearch = text.includes(search);
+      const matchArea = !area || cardArea === area;
+
+      card.style.display = matchSearch && matchArea ? "flex" : "none";
+    });
+  }
+
+  searchInput.addEventListener("input", filterPortfolios);
+  areaFilter.addEventListener("change", filterPortfolios);
+</script>
+
+<!-- DISQUS (COMENTÁRIOS) -->
+<script>
+  var disqus_config = function () {
+    this.page.url = window.location.href;
+    this.page.identifier = "profission-cartera";
+  };
+
+  (function() {
+    var d = document, s = d.createElement('script');
+    s.src = 'https://SEUSITE.disqus.com/embed.js'; // TROCAR
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+  })();
+</script>
+
+</body>
+</html>
